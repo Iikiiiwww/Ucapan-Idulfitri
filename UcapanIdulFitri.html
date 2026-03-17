@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Idul Fitri Fullscreen</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Overlay Klik Pertama */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #004d40, #000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .btn-start {
+            padding: 20px 40px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #fff;
+            background: #2ecc71;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 0 20px #2ecc71;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        /* Container Utama */
+        #main-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: none;
+        }
+
+        /* Video Fullscreen Sejati */
+        video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Video memenuhi layar tanpa gepeng */
+            z-index: 1;
+        }
+
+        /* Tombol Magic (Muncul di atas video) */
+        #btnMagic {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            padding: 15px 35px;
+            background: #f1c40f;
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            display: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            animation: popUp 0.5s ease-out;
+        }
+
+        @keyframes popUp {
+            from { bottom: -50px; opacity: 0; }
+            to { bottom: 10%; opacity: 1; }
+        }
+
+        /* Foto Jatuh */
+        .falling-item {
+            position: absolute;
+            top: -100px;
+            z-index: 50;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <button class="btn-start" onclick="mulai()">Klik Pesan ✨</button>
+    </div>
+
+    <div id="main-container">
+        <video id="myVideo" playsinline loop>
+            <source src="HariRaya.mp4" type="video/mp4">
+        </video>
+        
+        <button id="btnMagic" onclick="hujanKetupat()">KLIK SURPRISE! 🎁</button>
+    </div>
+
+    <script>
+        const video = document.getElementById('myVideo');
+        const overlay = document.getElementById('overlay');
+        const container = document.getElementById('main-container');
+        const btnMagic = document.getElementById('btnMagic');
+
+        function mulai() {
+            overlay.style.display = 'none';
+            container.style.display = 'block';
+            
+            // Putar video
+            video.play().catch(e => console.log("Autoplay gagal, tapi video sudah muncul."));
+
+            // Munculkan tombol kedua setelah 3 detik
+            setTimeout(() => {
+                btnMagic.style.display = 'block';
+            }, 3000);
+        }
+
+        function hujanKetupat() {
+            btnMagic.style.display = 'none';
+
+            setInterval(() => {
+                const img = document.createElement('img');
+                img.src = "1773700023811.png";
+                img.className = 'falling-item';
+                
+                // Variasi posisi & ukuran
+                img.style.left = Math.random() * 90 + 'vw';
+                const size = Math.random() * 20 + 20;
+                img.style.width = size + 'px';
+                // Kecepatan jatuh
+                const duration = Math.random() * 2 + 2;
+                img.style.animationDuration = duration + 's';
+
+                document.body.appendChild(img);
+                setTimeout(() => img.remove(), duration * 1000);
+            }, 200);
+        }
+    </script>
+</body>
+</html>
